@@ -16,7 +16,6 @@ body {
     background-position: center top;
     background-repeat: no-repeat;
     background-attachment: fixed;
-
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -35,15 +34,20 @@ header {
 header h1 {
     margin: 0;
     font-size: 1.8rem;
-    text-shadow: 2px 2px 0px #ffffff;
+    color: #ffffff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
 }
 
 header p {
-    margin: 2px 0 0 0;
+    margin: 4px auto 0 auto;
     font-size: 0.95rem;
-    color: #102a43;
+    color: #ffffff;
     font-weight: bold;
-    text-shadow: 1px 1px 0px #ffffff;
+    background-color: rgba(115, 157, 196, 0.65);
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 10px;
+    text-shadow: none;
 }
 
 /*-----------------------------
@@ -71,7 +75,7 @@ header p {
         CONTENIDO
 ---------------------------------*/
 main {
-    padding: 12px 15px 45px 15px;
+    padding: 8px 15px 60px 15px;
     flex: 1;
 }
 
@@ -110,17 +114,17 @@ h2 + .tarjetas {
 }
 
 .tarjetas > .tarjetas:nth-child(1) {
-    background-color: rgba(224, 247, 250, 0.72);
+    background-color: rgba(224, 247, 250, 0.68);
     border: 3px solid rgba(2, 136, 209, 0.85);
 }
 
 .tarjetas > .tarjetas:nth-child(2) {
-    background-color: rgba(255, 248, 225, 0.72);
+    background-color: rgba(255, 248, 225, 0.68);
     border: 3px solid rgba(245, 124, 0, 0.85);
 }
 
 .tarjetas > .tarjetas:nth-child(3) {
-    background-color: rgba(232, 245, 233, 0.72);
+    background-color: rgba(232, 245, 233, 0.68);
     border: 3px solid rgba(46, 125, 50, 0.85);
 }
 
@@ -130,15 +134,15 @@ h2 + .tarjetas {
 }
 
 .tarjetas > .tarjetas:nth-child(1):hover {
-    background-color: rgba(224, 247, 250, 0.88);
+    background-color: rgba(224, 247, 250, 0.84);
 }
 
 .tarjetas > .tarjetas:nth-child(2):hover {
-    background-color: rgba(255, 248, 225, 0.88);
+    background-color: rgba(255, 248, 225, 0.84);
 }
 
 .tarjetas > .tarjetas:nth-child(3):hover {
-    background-color: rgba(232, 245, 233, 0.88);
+    background-color: rgba(232, 245, 233, 0.84);
 }
 
 .tarjetas > .tarjetas h3 {
@@ -176,13 +180,13 @@ h2 + .tarjetas {
 }
 
 /*---------------------------------------
-     ZONA DE JUEGO Y SOPA DE LETRAS
+     ZONA DE JUEGO Y SOPA DE LETRAS (12x12)
 ----------------------------------------*/
 .zona-juego {
-    max-width: 780px;
-    margin: 6px auto;
+    max-width: 760px;
+    margin: 0 auto;
     padding: 14px 18px;
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.90);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     border-radius: 18px;
@@ -191,8 +195,8 @@ h2 + .tarjetas {
 }
 
 .zona-juego h2 {
-    font-size: 1.3rem;
-    margin: 6px 0;
+    font-size: 1.25rem;
+    margin: 6px 0 4px 0;
     color: #102a43;
 }
 
@@ -208,7 +212,7 @@ h2 + .tarjetas {
     background-color: #ff5722;
     color: white;
     border: none;
-    padding: 9px 14px;
+    padding: 8px 14px;
     border-radius: 10px;
     font-weight: bold;
     cursor: pointer;
@@ -222,7 +226,7 @@ h2 + .tarjetas {
     background-color: #0288d1;
     color: white;
     border: none;
-    padding: 9px 14px;
+    padding: 8px 14px;
     border-radius: 10px;
     font-weight: bold;
     cursor: pointer;
@@ -234,9 +238,9 @@ h2 + .tarjetas {
 
 .instruccion-juego {
     text-align: center;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: #334e68;
-    margin: 0 0 14px 0;
+    margin: 0 0 12px 0;
 }
 
 .layout-sopa {
@@ -247,13 +251,14 @@ h2 + .tarjetas {
     gap: 18px;
 }
 
-/* Cuadrícula 12x12 táctil sin scroll accidental al arrastrar */
+/* Clave para celular: touch-action: none evita el scroll al arrastrar el dedo */
 .tablero-sopa {
     display: grid;
-    grid-template-columns: repeat(12, minmax(24px, 34px));
+    grid-template-columns: repeat(12, 26px);
+    grid-template-rows: repeat(12, 26px);
     gap: 3px;
     background-color: #e1f5fe;
-    padding: 8px;
+    padding: 7px;
     border-radius: 12px;
     border: 2px solid #0288d1;
     user-select: none;
@@ -262,16 +267,15 @@ h2 + .tarjetas {
 }
 
 .celda-letra {
-    aspect-ratio: 1 / 1;
-    width: 100%;
-    min-height: 24px;
+    width: 26px;
+    height: 26px;
     background-color: #ffffff;
     border: 1.5px solid #b3e5fc;
     border-radius: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.95rem;
+    font-size: 0.88rem;
     font-weight: bold;
     color: #102a43;
     cursor: pointer;
@@ -285,7 +289,7 @@ h2 + .tarjetas {
 .celda-letra.seleccionada {
     background-color: #ffd54f;
     border-color: #ffa000;
-    transform: scale(1.04);
+    transform: scale(1.05);
 }
 
 .celda-letra.encontrada {
@@ -299,7 +303,7 @@ h2 + .tarjetas {
     border: 2px solid #fbc02d;
     border-radius: 12px;
     padding: 12px 16px;
-    min-width: 185px;
+    min-width: 175px;
 }
 
 .panel-palabras h3 {
@@ -320,7 +324,7 @@ h2 + .tarjetas {
 
 .lista-palabras li {
     background-color: #ffffff;
-    padding: 6px 10px;
+    padding: 5px 10px;
     border-radius: 8px;
     border: 1.5px solid #ffe082;
     font-size: 0.85rem;
@@ -363,7 +367,7 @@ footer {
     z-index: 100;
 }
 
-/* DISEÑO RESPONSIVO (CELULAR Y TABLET) */
+/* DISEÑO RESPONSIVO */
 @media (max-width: 768px) {
     .menu {
         flex-direction: column;
@@ -383,286 +387,19 @@ footer {
         flex-wrap: wrap;
     }
 
-    .panel-palabras {
-        width: 100%;
-    }
-
-    .lista-palabras {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
     h1 {
-        font-size: 26px;
+        font-size: 28px;
     }
 
     h2 {
-        font-size: 21px;
+        font-size: 22px;
     }
 
     main {
-        padding: 12px 10px 55px 10px;
+        padding: 15px 15px 65px 15px;
     }
 
     .tarjetas > .tarjetas {
         padding: 20px;
     }
-}
-
-@media (max-width: 480px) {
-    .tablero-sopa {
-        width: 100%;
-        max-width: 360px;
-        grid-template-columns: repeat(12, 1fr);
-        gap: 2px;
-        padding: 5px;
-    }
-
-    .celda-letra {
-        font-size: 0.85rem;
-        border-radius: 5px;
-    }
-}
-/* Evita que el grid o los contenedores se desborden horizontalmente en el celular */
-html, body {
-    max-width: 100%;
-    overflow-x: hidden;
-}
-
-.zona-juego {
-    width: 100%;
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 12px 12px 20px 12px;
-}
-
-.layout-sopa {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 14px;
-    width: 100%;
-}
-
-/* min-width: 0 y minmax(0, 1fr) son clave para que las 12 columnas quepan dentro del marco */
-.tablero-sopa {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 3px;
-    width: 100%;
-    max-width: 440px;
-    min-width: 0;
-    padding: 6px;
-    box-sizing: border-box;
-    background-color: #e1f5fe;
-    border-radius: 12px;
-    border: 2px solid #0288d1;
-    user-select: none;
-    -webkit-user-select: none;
-    touch-action: none;
-}
-
-.celda-letra {
-    aspect-ratio: 1 / 1;
-    width: 100%;
-    min-width: 0;
-    min-height: 0;
-    background-color: #ffffff;
-    border: 1.5px solid #b3e5fc;
-    border-radius: 5px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: clamp(0.72rem, 3.2vw, 1rem);
-    font-weight: bold;
-    color: #102a43;
-    cursor: pointer;
-    padding: 0;
-}
-
-.panel-palabras {
-    width: 100%;
-    max-width: 440px;
-    min-width: 0;
-    box-sizing: border-box;
-}
-
-.lista-palabras {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px;
-}
-
-.lista-palabras li {
-    flex: 1 1 calc(50% - 6px);
-    text-align: center;
-}
-
-/* Espacio inferior suficiente para que el footer fijo no tape la lista ni el mensaje ganador */
-main {
-    padding: 10px 10px 75px 10px;
-}
-
-@media (max-width: 480px) {
-    .tablero-sopa {
-        gap: 2px;
-        padding: 5px;
-    }
-
-    .celda-letra {
-        font-size: clamp(0.68rem, 3.1vw, 0.85rem);
-        border-radius: 4px;
-    }
-
-    .barra-superior-juego {
-        flex-wrap: wrap;
-    }
-}
-/* Quitar fixed al footer para que nunca tape la lista de palabras ni el mensaje ganador */
-footer {
-    position: static !important;
-    width: 100%;
-    margin-top: 16px;
-    padding: 10px 12px;
-    background: rgba(18, 43, 37, 0.9);
-    color: #ffffff;
-    text-align: center;
-    font-size: 0.9rem;
-}
-
-main {
-    padding: 10px 10px 24px 10px !important;
-    flex: 1;
-}
-
-html, body {
-    max-width: 100%;
-    overflow-x: hidden;
-}
-
-.zona-juego {
-    width: 100%;
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 12px;
-}
-
-.layout-sopa {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 14px;
-    width: 100%;
-}
-
-/* En vertical ocupa el ancho disponible; en horizontal no excede el alto de pantalla */
-.tablero-sopa {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 3px;
-    width: 100%;
-    max-width: min(440px, 68vh);
-    min-width: 0;
-    padding: 6px;
-    box-sizing: border-box;
-    background-color: #e1f5fe;
-    border-radius: 12px;
-    border: 2px solid #0288d1;
-    user-select: none;
-    -webkit-user-select: none;
-    touch-action: none;
-}
-
-.celda-letra {
-    aspect-ratio: 1 / 1;
-    width: 100%;
-    min-width: 0;
-    min-height: 0;
-    background-color: #ffffff;
-    border: 1.5px solid #b3e5fc;
-    border-radius: 5px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: clamp(0.7rem, 3vw, 0.95rem);
-    font-weight: bold;
-    color: #102a43;
-    cursor: pointer;
-    padding: 0;
-}
-
-.panel-palabras {
-    width: 100%;
-    max-width: 440px;
-    min-width: 0;
-    box-sizing: border-box;
-}
-
-.lista-palabras {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px;
-}
-
-.lista-palabras li {
-    flex: 1 1 calc(50% - 6px);
-    text-align: center;
-}
-
-/* En celular horizontal, poner tablero y lista lado a lado para aprovechar el ancho */
-@media (orientation: landscape) and (max-height: 520px) {
-    .layout-sopa {
-        flex-wrap: nowrap;
-        align-items: center;
-    }
-
-    .tablero-sopa {
-        max-width: min(340px, 62vh);
-        gap: 2px;
-    }
-
-    .panel-palabras {
-        max-width: 240px;
-    }
-
-    .lista-palabras li {
-        flex: 1 1 100%;
-    }
-}
-/* Ajuste final para pantallas estrechas de celular */
-.zona-juego,
-.layout-sopa,
-.tablero-sopa,
-.panel-palabras {
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-}
-
-.tablero-sopa {
-    display: grid !important;
-    grid-template-columns: repeat(9, minmax(0, 1fr)) !important; /* Cámbialo a 10 si usas TAMANO = 10 */
-    gap: 3px !important;
-    width: 100% !important;
-    padding: 5px !important;
-    touch-action: none !important;
-    user-select: none !important;
-}
-
-.celda-letra {
-    width: 100% !important;
-    height: auto !important;
-    aspect-ratio: 1 / 1 !important;
-    min-width: 0 !important;
-    font-size: clamp(0.85rem, 4.2vw, 1.15rem) !important;
-    padding: 0 !important;
-}
-
-footer {
-    position: static !important;
-    margin-top: 20px !important;
 }

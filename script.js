@@ -6,10 +6,7 @@ function abrirJuego(idJuego) {
         juego.style.display = 'none';
     });
 
-    const destino = document.getElementById(idJuego);
-    if (destino) {
-        destino.style.display = 'block';
-    }
+    document.getElementById(idJuego).style.display = 'block';
 
     if (idJuego === 'juego-regiones') {
         iniciarSopaDepartamentos();
@@ -22,7 +19,7 @@ function volverAlMenu() {
         juego.style.display = 'none';
     });
 
-    document.getElementById('menu-tarjetas').style.display = '';
+    document.getElementById('menu-tarjetas').style.display = 'block';
 }
 
 /* ==========================================
@@ -46,9 +43,10 @@ let encontradas = [];
 let seleccionando = false;
 let celdaInicio = null;
 let celdasActuales = [];
-let eventosGlobalesRegistrados = false;
+let eventosTactilesRegistrados = false;
 
 function obtenerDepartamentosAleatorios(lista, cantidad) {
+    // Filtra los que caben en 12 letras para que nunca quede ninguno sin colocar
     const aptos = lista.filter(dep => dep.replace(/\s+/g, '').length <= TAMANO);
     const copia = [...aptos];
     for (let i = copia.length - 1; i > 0; i--) {
@@ -64,11 +62,7 @@ function iniciarSopaDepartamentos() {
     seleccionando = false;
     celdaInicio = null;
     celdasActuales = [];
-
-    const ganadorEl = document.getElementById('mensaje-ganador');
-    if (ganadorEl) {
-        ganadorEl.style.display = 'none';
-    }
+    document.getElementById('mensaje-ganador').style.display = 'none';
 
     departamentosRonda = obtenerDepartamentosAleatorios(TODOS_LOS_DEPARTAMENTOS, CANTIDAD_POR_RONDA);
 
@@ -127,7 +121,6 @@ function colocarPalabra(palabra) {
 
 function dibujarTablero() {
     const tablero = document.getElementById('tablero-sopa');
-    if (!tablero) return;
     tablero.innerHTML = '';
 
     for (let f = 0; f < TAMANO; f++) {
@@ -147,8 +140,8 @@ function dibujarTablero() {
         }
     }
 
-    if (!eventosGlobalesRegistrados) {
-        eventosGlobalesRegistrados = true;
+    if (!eventosTactilesRegistrados) {
+        eventosTactilesRegistrados = true;
 
         document.addEventListener('pointermove', evento => {
             if (!seleccionando) return;
@@ -160,9 +153,7 @@ function dibujarTablero() {
             }
         });
 
-        document.addEventListener('pointerup', () => {
-            finalizarSeleccion();
-        });
+        document.addEventListener('pointerup', finalizarSeleccion);
     }
 }
 
@@ -243,9 +234,8 @@ function finalizarSeleccion() {
         const itemLista = document.getElementById('palabra-' + clave);
         if (itemLista) itemLista.classList.add('tachada');
 
-        const ganadorEl = document.getElementById('mensaje-ganador');
-        if (encontradas.length === departamentosRonda.length && ganadorEl) {
-            ganadorEl.style.display = 'block';
+        if (encontradas.length === departamentosRonda.length) {
+            document.getElementById('mensaje-ganador').style.display = 'block';
         }
     } else {
         celdasActuales.forEach(el => el.classList.remove('seleccionada'));
