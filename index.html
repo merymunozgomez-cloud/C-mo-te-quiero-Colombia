@@ -88,23 +88,30 @@
    
     <script>
         function abrirJuego(idJuego) {
-            //dejar tarjetas ocultas
-            document.getElementById('menu-tarjetas').style.display = 'none'; //para no salir de la pagina a una nueva
-         
+            document.getElementById('menu-tarjetas').style.display = 'none';
+
             const juegos = document.querySelectorAll('.zona-juego');
-            juegos.forEach(juego => juego.style.display = 'none');
-            
-            //solo se visualiza el juego en uso
-            document.getElementById(idJuego).style.display = 'block';
+            juegos.forEach(juego => {
+                juego.style.display = 'none';
+            });
+
+            const seccionActiva = document.getElementById(idJuego);
+            if (seccionActiva) {
+                seccionActiva.style.display = 'block';
+            }
+
+            if (idJuego === 'juego-regiones' && typeof iniciarSopaDepartamentos === 'function') {
+                iniciarSopaDepartamentos();
+            }
         }
 
         function volverAlMenu() {
-            //ocultar tarjetas que no se usan
             const juegos = document.querySelectorAll('.zona-juego');
-            juegos.forEach(juego => juego.style.display = 'none');
-            
-            // volver a mostrar las tarjetas
-            document.getElementById('menu-tarjetas').style.display = 'blok';
+            juegos.forEach(juego => {
+                juego.style.display = 'none';
+            });
+
+            document.getElementById('menu-tarjetas').style.display = 'block';
         }
     </script>
     <script src="script.js"></script>
