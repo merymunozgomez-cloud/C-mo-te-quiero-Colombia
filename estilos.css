@@ -424,3 +424,245 @@ footer {
         border-radius: 5px;
     }
 }
+/* Evita que el grid o los contenedores se desborden horizontalmente en el celular */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.zona-juego {
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 12px 12px 20px 12px;
+}
+
+.layout-sopa {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+}
+
+/* min-width: 0 y minmax(0, 1fr) son clave para que las 12 columnas quepan dentro del marco */
+.tablero-sopa {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3px;
+    width: 100%;
+    max-width: 440px;
+    min-width: 0;
+    padding: 6px;
+    box-sizing: border-box;
+    background-color: #e1f5fe;
+    border-radius: 12px;
+    border: 2px solid #0288d1;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+}
+
+.celda-letra {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    background-color: #ffffff;
+    border: 1.5px solid #b3e5fc;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(0.72rem, 3.2vw, 1rem);
+    font-weight: bold;
+    color: #102a43;
+    cursor: pointer;
+    padding: 0;
+}
+
+.panel-palabras {
+    width: 100%;
+    max-width: 440px;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.lista-palabras {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+.lista-palabras li {
+    flex: 1 1 calc(50% - 6px);
+    text-align: center;
+}
+
+/* Espacio inferior suficiente para que el footer fijo no tape la lista ni el mensaje ganador */
+main {
+    padding: 10px 10px 75px 10px;
+}
+
+@media (max-width: 480px) {
+    .tablero-sopa {
+        gap: 2px;
+        padding: 5px;
+    }
+
+    .celda-letra {
+        font-size: clamp(0.68rem, 3.1vw, 0.85rem);
+        border-radius: 4px;
+    }
+
+    .barra-superior-juego {
+        flex-wrap: wrap;
+    }
+}
+/* Quitar fixed al footer para que nunca tape la lista de palabras ni el mensaje ganador */
+footer {
+    position: static !important;
+    width: 100%;
+    margin-top: 16px;
+    padding: 10px 12px;
+    background: rgba(18, 43, 37, 0.9);
+    color: #ffffff;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+main {
+    padding: 10px 10px 24px 10px !important;
+    flex: 1;
+}
+
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.zona-juego {
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 12px;
+}
+
+.layout-sopa {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+}
+
+/* En vertical ocupa el ancho disponible; en horizontal no excede el alto de pantalla */
+.tablero-sopa {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3px;
+    width: 100%;
+    max-width: min(440px, 68vh);
+    min-width: 0;
+    padding: 6px;
+    box-sizing: border-box;
+    background-color: #e1f5fe;
+    border-radius: 12px;
+    border: 2px solid #0288d1;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+}
+
+.celda-letra {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    background-color: #ffffff;
+    border: 1.5px solid #b3e5fc;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(0.7rem, 3vw, 0.95rem);
+    font-weight: bold;
+    color: #102a43;
+    cursor: pointer;
+    padding: 0;
+}
+
+.panel-palabras {
+    width: 100%;
+    max-width: 440px;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.lista-palabras {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+.lista-palabras li {
+    flex: 1 1 calc(50% - 6px);
+    text-align: center;
+}
+
+/* En celular horizontal, poner tablero y lista lado a lado para aprovechar el ancho */
+@media (orientation: landscape) and (max-height: 520px) {
+    .layout-sopa {
+        flex-wrap: nowrap;
+        align-items: center;
+    }
+
+    .tablero-sopa {
+        max-width: min(340px, 62vh);
+        gap: 2px;
+    }
+
+    .panel-palabras {
+        max-width: 240px;
+    }
+
+    .lista-palabras li {
+        flex: 1 1 100%;
+    }
+}
+/* Ajuste final para pantallas estrechas de celular */
+.zona-juego,
+.layout-sopa,
+.tablero-sopa,
+.panel-palabras {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.tablero-sopa {
+    display: grid !important;
+    grid-template-columns: repeat(9, minmax(0, 1fr)) !important; /* Cámbialo a 10 si usas TAMANO = 10 */
+    gap: 3px !important;
+    width: 100% !important;
+    padding: 5px !important;
+    touch-action: none !important;
+    user-select: none !important;
+}
+
+.celda-letra {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+    min-width: 0 !important;
+    font-size: clamp(0.85rem, 4.2vw, 1.15rem) !important;
+    padding: 0 !important;
+}
+
+footer {
+    position: static !important;
+    margin-top: 20px !important;
+}
