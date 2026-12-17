@@ -1,12 +1,14 @@
 function abrirJuego(idJuego) {
-    document.getElementById('menu-tarjetas').style.display = 'none';
+    const menu = document.getElementById('menu-tarjetas');
+    if (menu) menu.style.display = 'none';
 
     const juegos = document.querySelectorAll('.zona-juego');
     juegos.forEach(juego => {
         juego.style.display = 'none';
     });
 
-    document.getElementById(idJuego).style.display = 'block';
+    const destino = document.getElementById(idJuego);
+    if (destino) destino.style.display = 'block';
 
     if (idJuego === 'juego-regiones') {
         iniciarSopaDepartamentos();
@@ -21,7 +23,8 @@ function volverAlMenu() {
         juego.style.display = 'none';
     });
 
-    document.getElementById('menu-tarjetas').style.display = 'block';
+    const menu = document.getElementById('menu-tarjetas');
+    if (menu) menu.style.display = 'block';
 }
 
 /* ==========================================
@@ -253,16 +256,17 @@ const mapaZonasPuntos = [
     { id: "cartagena", label: "🏰", x: 33, y: 23 },
     { id: "sierra", label: "🏔️", x: 52, y: 27 },
     { id: "flamenco", label: "🦩", x: 60, y: 27 },
-    { id: "venezuela", label: "🇻🇪", x: 83, y: 40 },
+    { id: "venezuela", label: "VE", x: 83, y: 40 },
     { id: "medellin", label: "💐", x: 39, y: 55 },
     { id: "arepa", label: "🫓", x: 55, y: 44 },
     { id: "palma", label: "🌴", x: 48, y: 46 },
     { id: "ballenas", label: "🐋", x: 22, y: 53 },
     { id: "tambor", label: "🥁", x: 52, y: 72 },
+    { id: "tortuga", label: "🐢", x: 62, y: 72 },
+    { id: "bandera", label: "CO", x: 86, y: 82 },
     { id: "ecuador", label: "EC", x: 29, y: 82 },
-    { id: "bandera", label: "🇨🇴", x: 86, y: 82 },
-    { id: "brasil", label: "🇧🇷", x: 75, y: 82 },
-    { id: "peru", label: "🇵🇪", x: 47, y: 89 }
+    { id: "brasil", label: "BR", x: 75, y: 82 },
+    { id: "peru", label: "PE", x: 47, y: 89 }
 ];
 
 const mapaPreguntasLista = [
@@ -274,11 +278,11 @@ const mapaPreguntasLista = [
         candidatos: ["cartagena", "medellin", "arepa"]
     },
     {
-    pregunta: "¿Uno de los países que comparte frontera con Colombia?",
-    ayuda: "Toca cualquiera de los países vecinos en el mapa: VE (Venezuela), BR (Brasil) o PE (Perú).",
-    correctasIds: ["venezuela", "brasil", "peru","ecuador"],
-    respuestaTexto: "Venezuela, Brasil, Perú o Ecuador" ,
-    candidatos: ["venezuela", "brasil", "peru", "ecuador"]
+        pregunta: "¿Uno de los países que comparte frontera con Colombia?",
+        ayuda: "Toca cualquiera de los países vecinos en el mapa: EC (Ecuador), VE (Venezuela), BR (Brasil) o PE (Perú).",
+        correctasIds: ["venezuela", "brasil", "peru", "ecuador"],
+        respuestaTexto: "Venezuela, Brasil, Perú o Ecuador",
+        candidatos: ["venezuela", "brasil", "peru", "ecuador"]
     },
     {
         pregunta: "¿Qué árbol gigante de la región Andina es el árbol nacional de Colombia y crece muy alto en el Valle de Cocora?",
@@ -310,7 +314,7 @@ const mapaPreguntasLista = [
     },
     {
         pregunta: "¿Cuál es la bandera de Colombia?",
-        ayuda: "Toca el punto 🇨🇴 en la parte inferior derecha del mapa.",
+        ayuda: "Toca el punto CO en la parte inferior derecha del mapa.",
         correctaId: "bandera",
         respuestaTexto: "La bandera de Colombia",
         candidatos: ["bandera", "venezuela", "medellin"]
@@ -350,6 +354,13 @@ const mapaJuegoEstado = {
     estrellas: 0,
     acertadas: []
 };
+
+function esZonaCorrecta(item, zonaId) {
+    if (Array.isArray(item.correctasIds)) {
+        return item.correctasIds.includes(zonaId);
+    }
+    return zonaId === item.correctaId;
+}
 
 function iniciarJuegoMapa() {
     mapaJuegoEstado.indice = 0;
@@ -391,9 +402,9 @@ function pintarPreguntaMapa() {
     const total = mapaPreguntasLista.length;
     const item = mapaPreguntasLista[mapaJuegoEstado.indice];
     const h3Pregunta =
-    document.getElementById("preguntamapa-texto") ||
-    document.getElementById("pregunta-mapa-texto") ||
-    document.querySelector("#juego-mapa .tarjeta-pregunta-mapa h3");
+        document.getElementById("preguntamapa-texto") ||
+        document.getElementById("pregunta-mapa-texto") ||
+        document.querySelector("#juego-mapa .tarjeta-pregunta-mapa h3");
     const progresoEl = document.getElementById("progreso-mapa");
     const ayudaEl = document.getElementById("ayuda-mapa-texto");
     const mensajeEl = document.getElementById("mensaje-mapa");
@@ -447,7 +458,7 @@ function renderizarPuntosEnMapa(item, yaResuelta) {
         btn.textContent = zona.label;
         btn.setAttribute("aria-label", "Seleccionar zona en el mapa");
 
-        if (yaResuelta && zona.id === item.correctaId) {
+        if (yaResuelta && esZonaCorrecta(item, zona.id)) {
             btn.classList.add("acierto-mapa");
         }
         btn.disabled = yaResuelta;
@@ -464,10 +475,13 @@ function mostrarAyudaMapa() {
         ayudaEl.style.display = "block";
     }
     if (item) {
-        const btnCorrecto = document.querySelector(`.punto-mapa-btn[data-zona-id="${item.correctaId}"]`);
-        if (btnCorrecto) {
-            btnCorrecto.classList.add("pista-activa");
-        }
+        const idsPista = Array.isArray(item.correctasIds) ? item.correctasIds : [item.correctaId];
+        idsPista.forEach(id => {
+            const btnCorrecto = document.querySelector(`.punto-mapa-btn[data-zona-id="${id}"]`);
+            if (btnCorrecto) {
+                btnCorrecto.classList.add("pista-activa");
+            }
+        });
     }
 }
 
@@ -479,22 +493,32 @@ function seleccionarZonaEnMapa(zonaId, boton, item) {
     const progresoEl = document.getElementById("progreso-mapa");
     const total = mapaPreguntasLista.length;
 
-    if (zonaId === item.correctaId) {
+    if (esZonaCorrecta(item, zonaId)) {
         mapaJuegoEstado.acertadas.push(idx);
         mapaJuegoEstado.estrellas++;
-        boton.classList.remove("pista-activa");
-        boton.classList.add("acierto-mapa");
 
         document.querySelectorAll(".punto-mapa-btn").forEach(b => {
+            b.classList.remove("pista-activa");
             b.disabled = true;
         });
+        boton.classList.add("acierto-mapa");
+
+        const esPreguntaFrontera = Array.isArray(item.correctasIds) && item.correctasIds.length > 0;
+        const nombrePais = {
+            venezuela: "Venezuela",
+            brasil: "Brasil",
+            peru: "Perú",
+            ecuador: "Ecuador"
+        }[zonaId];
 
         if (progresoEl) {
             progresoEl.textContent = `Pregunta ${idx + 1} de ${total} | ⭐ ${mapaJuegoEstado.estrellas}`;
         }
         if (mensajeEl) {
             mensajeEl.style.color = "#1b5e20";
-            mensajeEl.textContent = `¡Muy bien! Es ${item.respuestaTexto}.`;
+            mensajeEl.textContent = esPreguntaFrontera && nombrePais
+                ? `¡Muy bien! ${nombrePais} comparte frontera con Colombia.`
+                : `¡Muy bien! Es ${item.respuestaTexto}.`;
         }
         pintarSelectorPreguntasMapa();
     } else {
@@ -528,9 +552,3 @@ function siguientePreguntaMapa() {
         }
     }
 }
-
-document.addEventListener("DOMContentLoaded", () => {
-    if (document.getElementById("pregunta-mapa-texto")) {
-        iniciarJuegoMapa();
-    }
-});
