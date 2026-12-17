@@ -10,6 +10,8 @@ function abrirJuego(idJuego) {
 
     if (idJuego === 'juego-regiones') {
         iniciarSopaDepartamentos();
+    } else if (idJuego === 'juego-mapa') {
+        iniciarJuegoMapa();
     }
 }
 
@@ -23,7 +25,7 @@ function volverAlMenu() {
 }
 
 /* ==========================================
-   LÓGICA DE LA SOPA DE LETRAS (DEPARTAMENTOS)
+   JUEGO 1: SOPA DE LETRAS (DEPARTAMENTOS)
    ========================================== */
 const TODOS_LOS_DEPARTAMENTOS = [
     'AMAZONAS', 'ANTIOQUIA', 'ARAUCA', 'ATLANTICO', 'BOLIVAR', 'BOYACA',
@@ -46,7 +48,6 @@ let celdasActuales = [];
 let eventosTactilesRegistrados = false;
 
 function obtenerDepartamentosAleatorios(lista, cantidad) {
-    // Filtra los que caben en 12 letras para que nunca quede ninguno sin colocar
     const aptos = lista.filter(dep => dep.replace(/\s+/g, '').length <= TAMANO);
     const copia = [...aptos];
     for (let i = copia.length - 1; i > 0; i--) {
@@ -62,13 +63,13 @@ function iniciarSopaDepartamentos() {
     seleccionando = false;
     celdaInicio = null;
     celdasActuales = [];
-    document.getElementById('mensaje-ganador').style.display = 'none';
+    const ganador = document.getElementById('mensaje-ganador');
+    if (ganador) ganador.style.display = 'none';
 
     departamentosRonda = obtenerDepartamentosAleatorios(TODOS_LOS_DEPARTAMENTOS, CANTIDAD_POR_RONDA);
 
     departamentosRonda.forEach(palabra => {
-        const limpia = palabra.replace(/\s+/g, '');
-        colocarPalabra(limpia);
+        colocarPalabra(palabra.replace(/\s+/g, ''));
     });
 
     const abecedario = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
@@ -121,6 +122,7 @@ function colocarPalabra(palabra) {
 
 function dibujarTablero() {
     const tablero = document.getElementById('tablero-sopa');
+    if (!tablero) return;
     tablero.innerHTML = '';
 
     for (let f = 0; f < TAMANO; f++) {
@@ -147,9 +149,7 @@ function dibujarTablero() {
             if (!seleccionando) return;
             const elemento = document.elementFromPoint(evento.clientX, evento.clientY);
             if (elemento && elemento.classList.contains('celda-letra')) {
-                const fFin = Number(elemento.dataset.fila);
-                const cFin = Number(elemento.dataset.col);
-                actualizarSeleccion(fFin, cFin);
+                actualizarSeleccion(Number(elemento.dataset.fila), Number(elemento.dataset.col));
             }
         });
 
@@ -235,7 +235,8 @@ function finalizarSeleccion() {
         if (itemLista) itemLista.classList.add('tachada');
 
         if (encontradas.length === departamentosRonda.length) {
-            document.getElementById('mensaje-ganador').style.display = 'block';
+            const ganador = document.getElementById('mensaje-ganador');
+            if (ganador) ganador.style.display = 'block';
         }
     } else {
         celdasActuales.forEach(el => el.classList.remove('seleccionada'));
@@ -244,3 +245,292 @@ function finalizarSeleccion() {
     celdasActuales = [];
     celdaInicio = null;
 }
+
+/* ==========================================
+   JUEGO 3: MAPA INTERACTIVO (11 PREGUNTAS)
+   ========================================== */
+const mapaZonasPuntos = [
+    { id: "cartagena", label: "🏰", x: 33, y: 23 },
+    { id: "sierra", label: "🏔️", x: 52, y: 27 },
+    { id: "flamenco", label: "🦩", x: 60, y: 27 },
+    { id: "venezuela", label: "🇻🇪", x: 83, y: 40 },
+    { id: "medellin", label: "💐", x: 39, y: 55 },
+    { id: "arepa", label: "🫓", x: 55, y: 44 },
+    { id: "palma", label: "🌴", x: 48, y: 46 },
+    { id: "ballenas", label: "🐋", x: 22, y: 53 },
+    { id: "tambor", label: "🥁", x: 52, y: 72 },
+    { id: "ecuador", label: "EC", x: 29, y: 82 },
+    { id: "bandera", label: "🇨🇴", x: 86, y: 82 },
+    { id: "brasil", label: "🇧🇷", x: 75, y: 82 },
+    { id: "peru", label: "🇵🇪", x: 47, y: 89 }
+];
+
+const mapaPreguntasLista = [
+    {
+        pregunta: "¿Ciudad del mar Caribe famosa por sus murallas y su gran castillo de piedra?",
+        ayuda: "Toca el punto 🏰 arriba a la izquierda, junto al Mar Caribe.",
+        correctaId: "cartagena",
+        respuestaTexto: "Cartagena",
+        candidatos: ["cartagena", "medellin", "arepa"]
+    },
+    {
+    pregunta: "¿Uno de los países que comparte frontera con Colombia?",
+    ayuda: "Toca cualquiera de los países vecinos en el mapa: VE (Venezuela), BR (Brasil) o PE (Perú).",
+    correctasIds: ["venezuela", "brasil", "peru","ecuador"],
+    respuestaTexto: "Venezuela, Brasil, Perú o Ecuador" ,
+    candidatos: ["venezuela", "brasil", "peru", "ecuador"]
+    },
+    {
+        pregunta: "¿Qué árbol gigante de la región Andina es el árbol nacional de Colombia y crece muy alto en el Valle de Cocora?",
+        ayuda: "Toca el punto 🌴 en el centro del mapa (Valle de Cocora).",
+        correctaId: "palma",
+        respuestaTexto: "La palma de cera del Quindío",
+        candidatos: ["palma", "flamenco", "ballenas"]
+    },
+    {
+        pregunta: "¿Qué ciudad de Antioquia es famosa por su Feria de las Flores y por las silletas cargadas de flores?",
+        ayuda: "Toca el punto 💐 en la zona de Medellín y las flores.",
+        correctaId: "medellin",
+        respuestaTexto: "Medellín",
+        candidatos: ["medellin", "cartagena", "tambor"]
+    },
+    {
+        pregunta: "¿Qué animales gigantes del océano viajan cada año a las aguas tibias del Pacífico colombiano para tener a sus crías?",
+        ayuda: "Toca el punto 🐋 en el Océano Pacífico, a la izquierda del mapa.",
+        correctaId: "ballenas",
+        respuestaTexto: "Las ballenas jorobadas",
+        candidatos: ["ballenas", "tortuga", "flamenco"]
+    },
+    {
+        pregunta: "¿Qué sierra nevada del Caribe tiene picos cubiertos de nieve muy cerca del mar?",
+        ayuda: "Toca el punto 🏔️ arriba cerca del Mar Caribe.",
+        correctaId: "sierra",
+        respuestaTexto: "La Sierra Nevada de Santa Marta",
+        candidatos: ["sierra", "cartagena", "arepa"]
+    },
+    {
+        pregunta: "¿Cuál es la bandera de Colombia?",
+        ayuda: "Toca el punto 🇨🇴 en la parte inferior derecha del mapa.",
+        correctaId: "bandera",
+        respuestaTexto: "La bandera de Colombia",
+        candidatos: ["bandera", "venezuela", "medellin"]
+    },
+    {
+        pregunta: "¿Qué animal grande y de caparazón duro camina despacio y vive en ríos y playas de Colombia?",
+        ayuda: "Toca el punto 🐢 donde está la tortuga.",
+        correctaId: "tortuga",
+        respuestaTexto: "La tortuga",
+        candidatos: ["tortuga", "ballenas", "flamenco"]
+    },
+    {
+        pregunta: "¿Qué instrumento redondo se golpea con las manos para marcar el ritmo en la música de la costa?",
+        ayuda: "Toca el punto 🥁 donde está el tambor.",
+        correctaId: "tambor",
+        respuestaTexto: "El tambor",
+        candidatos: ["tambor", "arepa", "tortuga"]
+    },
+    {
+        pregunta: "¿Qué comida redonda hecha de maíz se come en el desayuno en toda Colombia?",
+        ayuda: "Toca el punto 🫓 donde está la arepa.",
+        correctaId: "arepa",
+        respuestaTexto: "La arepa",
+        candidatos: ["arepa", "medellin", "tambor"]
+    },
+    {
+        pregunta: "¿Qué animalito de cuello largo y color rosado vive en grupo cerca del mar en La Guajira?",
+        ayuda: "Toca el punto 🦩 arriba a la derecha cerca de la costa.",
+        correctaId: "flamenco",
+        respuestaTexto: "El flamenco",
+        candidatos: ["flamenco", "sierra", "tortuga"]
+    }
+];
+
+const mapaJuegoEstado = {
+    indice: 0,
+    estrellas: 0,
+    acertadas: []
+};
+
+function iniciarJuegoMapa() {
+    mapaJuegoEstado.indice = 0;
+    mapaJuegoEstado.estrellas = 0;
+    mapaJuegoEstado.acertadas = [];
+
+    const finalEl = document.getElementById("final-mapa");
+    if (finalEl) finalEl.style.display = "none";
+
+    pintarSelectorPreguntasMapa();
+    pintarPreguntaMapa();
+}
+
+function pintarSelectorPreguntasMapa() {
+    const selector = document.getElementById("selector-preguntas-mapa");
+    if (!selector) return;
+    selector.innerHTML = "";
+
+    mapaPreguntasLista.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-num-pregunta";
+        btn.textContent = idx + 1;
+
+        if (idx === mapaJuegoEstado.indice) btn.classList.add("activa");
+        if (mapaJuegoEstado.acertadas.includes(idx)) btn.classList.add("resuelta");
+
+        btn.addEventListener("click", () => {
+            mapaJuegoEstado.indice = idx;
+            pintarSelectorPreguntasMapa();
+            pintarPreguntaMapa();
+        });
+
+        selector.appendChild(btn);
+    });
+}
+
+function pintarPreguntaMapa() {
+    const total = mapaPreguntasLista.length;
+    const item = mapaPreguntasLista[mapaJuegoEstado.indice];
+    const h3Pregunta =
+    document.getElementById("preguntamapa-texto") ||
+    document.getElementById("pregunta-mapa-texto") ||
+    document.querySelector("#juego-mapa .tarjeta-pregunta-mapa h3");
+    const progresoEl = document.getElementById("progreso-mapa");
+    const ayudaEl = document.getElementById("ayuda-mapa-texto");
+    const mensajeEl = document.getElementById("mensaje-mapa");
+    const btnAnterior = document.getElementById("btn-anterior-mapa");
+    const btnSiguiente = document.getElementById("btn-siguiente-mapa");
+
+    if (!item || !h3Pregunta) return;
+
+    const yaResuelta = mapaJuegoEstado.acertadas.includes(mapaJuegoEstado.indice);
+
+    if (progresoEl) {
+        progresoEl.textContent = `Pregunta ${mapaJuegoEstado.indice + 1} de ${total} | ⭐ ${mapaJuegoEstado.estrellas}`;
+    }
+
+    h3Pregunta.textContent = item.pregunta;
+
+    if (ayudaEl) {
+        ayudaEl.style.display = "none";
+        ayudaEl.textContent = "💡 " + item.ayuda;
+    }
+
+    if (mensajeEl) {
+        mensajeEl.style.color = "#1b5e20";
+        mensajeEl.textContent = yaResuelta
+            ? `¡Ya respondiste! Es ${item.respuestaTexto}.`
+            : "Toca el punto correcto directamente sobre el mapa.";
+    }
+
+    if (btnAnterior) btnAnterior.disabled = mapaJuegoEstado.indice === 0;
+    if (btnSiguiente) {
+        btnSiguiente.textContent = mapaJuegoEstado.indice < total - 1 ? "Siguiente →" : "Finalizar 🏆";
+    }
+
+    renderizarPuntosEnMapa(item, yaResuelta);
+}
+
+function renderizarPuntosEnMapa(item, yaResuelta) {
+    const capa = document.getElementById("puntos-mapa-interactivo");
+    if (!capa) return;
+    capa.innerHTML = "";
+
+    const zonasVisibles = mapaZonasPuntos.filter(z => item.candidatos.includes(z.id));
+
+    zonasVisibles.forEach(zona => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "punto-mapa-btn";
+        btn.style.left = `${zona.x}%`;
+        btn.style.top = `${zona.y}%`;
+        btn.dataset.zonaId = zona.id;
+        btn.textContent = zona.label;
+        btn.setAttribute("aria-label", "Seleccionar zona en el mapa");
+
+        if (yaResuelta && zona.id === item.correctaId) {
+            btn.classList.add("acierto-mapa");
+        }
+        btn.disabled = yaResuelta;
+
+        btn.addEventListener("click", () => seleccionarZonaEnMapa(zona.id, btn, item));
+        capa.appendChild(btn);
+    });
+}
+
+function mostrarAyudaMapa() {
+    const ayudaEl = document.getElementById("ayuda-mapa-texto");
+    const item = mapaPreguntasLista[mapaJuegoEstado.indice];
+    if (ayudaEl) {
+        ayudaEl.style.display = "block";
+    }
+    if (item) {
+        const btnCorrecto = document.querySelector(`.punto-mapa-btn[data-zona-id="${item.correctaId}"]`);
+        if (btnCorrecto) {
+            btnCorrecto.classList.add("pista-activa");
+        }
+    }
+}
+
+function seleccionarZonaEnMapa(zonaId, boton, item) {
+    const idx = mapaJuegoEstado.indice;
+    if (mapaJuegoEstado.acertadas.includes(idx)) return;
+
+    const mensajeEl = document.getElementById("mensaje-mapa");
+    const progresoEl = document.getElementById("progreso-mapa");
+    const total = mapaPreguntasLista.length;
+
+    if (zonaId === item.correctaId) {
+        mapaJuegoEstado.acertadas.push(idx);
+        mapaJuegoEstado.estrellas++;
+        boton.classList.remove("pista-activa");
+        boton.classList.add("acierto-mapa");
+
+        document.querySelectorAll(".punto-mapa-btn").forEach(b => {
+            b.disabled = true;
+        });
+
+        if (progresoEl) {
+            progresoEl.textContent = `Pregunta ${idx + 1} de ${total} | ⭐ ${mapaJuegoEstado.estrellas}`;
+        }
+        if (mensajeEl) {
+            mensajeEl.style.color = "#1b5e20";
+            mensajeEl.textContent = `¡Muy bien! Es ${item.respuestaTexto}.`;
+        }
+        pintarSelectorPreguntasMapa();
+    } else {
+        boton.classList.add("error-mapa");
+        boton.disabled = true;
+        if (mensajeEl) {
+            mensajeEl.style.color = "#c62828";
+            mensajeEl.textContent = "¡Ese no es! Mira el mapa o toca «Pista para orientarte».";
+        }
+    }
+}
+
+function anteriorPreguntaMapa() {
+    if (mapaJuegoEstado.indice > 0) {
+        mapaJuegoEstado.indice--;
+        pintarSelectorPreguntasMapa();
+        pintarPreguntaMapa();
+    }
+}
+
+function siguientePreguntaMapa() {
+    if (mapaJuegoEstado.indice < mapaPreguntasLista.length - 1) {
+        mapaJuegoEstado.indice++;
+        pintarSelectorPreguntasMapa();
+        pintarPreguntaMapa();
+    } else {
+        const finalEl = document.getElementById("final-mapa");
+        if (finalEl) {
+            finalEl.style.display = "block";
+            finalEl.innerHTML = `🎉 ¡Felicitaciones! Completaste las ${mapaPreguntasLista.length} preguntas en el mapa y ganaste ${mapaJuegoEstado.estrellas} ⭐ 🎉`;
+        }
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    if (document.getElementById("pregunta-mapa-texto")) {
+        iniciarJuegoMapa();
+    }
+});

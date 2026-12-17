@@ -23,9 +23,9 @@
                     <button type="button">¡Jugar!</button>
                 </article>
 
-                <article class="tarjetas" onclick="abrirJuego('juego-cultura')">
-                    <h3>Música y Cultura</h3>
-                    <p>Descubre ritmos, trajes típicos y fiestas.</p>
+                <article class="tarjetas" onclick="abrirJuego('juego-mapa')">
+                    <h3>Mapa de Colombia</h3>
+                    <p>Observa el mapa y elige la imagen correcta para cada pregunta.</p>
                     <button type="button">¡Jugar!</button>
                 </article>
 
@@ -63,13 +63,50 @@
         </section>
 
         <!-- 3. CULTURA -->
-        <section id="juego-cultura" class="zona-juego" style="display: none;">
-            <button type="button" class="btn-volver" onclick="volverAlMenu()">&larr; Volver al inicio</button>
-            <h2>Juego: Música y Cultura</h2>
-            <div class="contenedor-juego">
-                <p>¡Bienvenido al juego de Música y Cultura!</p>
+        <!-- TERCER JUEGO: MAPA DE COLOMBIA CON IMÁGENES -->
+<section id="juego-mapa" class="zona-juego" style="display: none;">
+    <div class="barra-superior-juego">
+        <button type="button" class="btn-volver" onclick="volverAlMenu()">&larr; Volver al inicio</button>
+        <span id="progreso-mapa" class="progreso-mapa">Pregunta 1 de 11 | ⭐ 0</span>
+        <button type="button" class="btn-reiniciar" onclick="iniciarJuegoMapa()">🔄 Reiniciar</button>
+    </div>
+
+    <h2>🗺️ Explora el Mapa de Colombia</h2>
+    <p class="instruccion-juego">Mira el mapa grande, lee la pregunta y toca la imagen correcta.</p>
+
+    <!-- Selector rápido de las 11 preguntas para ver o saltar a cualquiera -->
+    <div id="selector-preguntas-mapa" class="selector-preguntas-mapa" aria-label="Lista de preguntas del mapa"></div>
+
+    <div class="contenedor-mapa-juego">
+        <!-- Mapa ilustrado interactivo: el niño toca la zona correcta -->
+        <div id="marco-mapa-interactivo" class="marco-mapa-colombia">
+            <img src="imagenes/mapa_colombia.jpeg" alt="Mapa ilustrado de Colombia" class="img-mapa-colombia">
+            <div id="puntos-mapa-interactivo" class="capa-puntos-mapa"></div>
+        </div>
+
+        <!-- Pregunta, pista y navegación -->
+        <div class="panel-trivia-mapa">
+            <div class="tarjeta-pregunta-mapa">
+                <h3 id="preguntamapa-texto">Pregunta</h3>
+                <button type="button" id="btn-ayuda-mapa" class="btn-ayuda-mapa" onclick="mostrarAyudaMapa()">
+                    💡 Pista para orientarte
+                </button>
+                <p id="ayuda-mapa-texto" class="ayuda-mapa-texto" style="display: none;"></p>
             </div>
-        </section>
+
+            <p id="mensaje-mapa" class="mensaje-mapa"></p>
+
+            <div class="pie-pregunta-mapa">
+                <button type="button" id="btn-anterior-mapa" class="btn-volver" onclick="anteriorPreguntaMapa()">
+                    &larr; Anterior
+                </button>
+                <button type="button" id="btn-siguiente-mapa" class="btn-reiniciar" onclick="siguientePreguntaMapa()">
+                    Siguiente &rarr;
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
 
         <!-- 4. FAUNA -->
         <section id="juego-animales" class="zona-juego" style="display: none;">

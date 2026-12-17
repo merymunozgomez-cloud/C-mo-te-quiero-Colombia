@@ -403,3 +403,386 @@ footer {
         padding: 20px;
     }
 }
+/*---------------------------------------
+     TERCER JUEGO: MAPA DE COLOMBIA
+----------------------------------------*/
+/*---------------------------------------
+     TERCER JUEGO: MAPA GRANDE + 11 PREGUNTAS
+----------------------------------------*/
+.progreso-mapa {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 2px solid #f59e0b;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: bold;
+}
+
+.selector-preguntas-mapa {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin: 0 0 14px 0;
+}
+
+.btn-num-pregunta {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid #0288d1;
+    background-color: #ffffff;
+    color: #102a43;
+    font-weight: bold;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.btn-num-pregunta:hover {
+    transform: scale(1.08);
+    background-color: #e1f5fe;
+}
+
+.btn-num-pregunta.activa {
+    background-color: #0288d1;
+    color: #ffffff;
+}
+
+.btn-num-pregunta.resuelta {
+    background-color: #4caf50;
+    border-color: #2e7d32;
+    color: #ffffff;
+}
+
+.contenedor-mapa-juego {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+/* Imagen más grande para apreciar bien cada dibujo del mapa */
+.marco-mapa-colombia {
+    flex: 1.45 1 420px;
+    max-width: 640px;
+    background-color: #ffffff;
+    border: 3px solid #0288d1;
+    border-radius: 16px;
+    padding: 8px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+}
+
+.img-mapa-colombia {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+}
+
+.panel-trivia-mapa {
+    flex: 1 1 320px;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tarjeta-pregunta-mapa {
+    background-color: #fffde7;
+    border: 2px solid #fbc02d;
+    border-radius: 14px;
+    padding: 12px 14px;
+}
+
+.tarjeta-pregunta-mapa h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.06rem;
+    line-height: 1.35;
+    color: #102a43;
+}
+
+.btn-ayuda-mapa {
+    background-color: #ffe082;
+    color: #5d4037;
+    border: 1.5px solid #f59e0b;
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-ayuda-mapa:hover {
+    background-color: #ffd54f;
+}
+
+.ayuda-mapa-texto {
+    margin: 8px 0 0 0;
+    padding: 8px 10px;
+    background-color: #ffffff;
+    border-left: 4px solid #f59e0b;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: bold;
+    color: #37474f;
+}
+
+.opciones-mapa-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.opcion-imagen-btn {
+    background-color: #ffffff;
+    border: 2.5px solid #b3e5fc;
+    border-radius: 14px;
+    padding: 10px 6px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.opcion-imagen-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    border-color: #0288d1;
+    background-color: #e1f5fe;
+}
+
+.opcion-imagen-btn .icono-visual {
+    font-size: 2.6rem;
+    line-height: 1.1;
+}
+
+.opcion-imagen-btn .texto-opcion-mapa {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #102a43;
+    text-align: center;
+    line-height: 1.25;
+}
+
+.opcion-imagen-btn.acierto {
+    background-color: #c8e6c9;
+    border-color: #2e7d32;
+    color: #1b5e20;
+}
+
+.opcion-imagen-btn.error {
+    background-color: #ffcdd2;
+    border-color: #e53935;
+    opacity: 0.75;
+}
+
+.mensaje-mapa {
+    margin: 0;
+    min-height: 1.4rem;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+.pie-pregunta-mapa {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+@media (max-width: 768px) {
+    .marco-mapa-colombia {
+        max-width: 100%;
+        flex-basis: 100%;
+    }
+
+    .panel-trivia-mapa {
+        max-width: 100%;
+        flex-basis: 100%;
+    }
+}
+
+@media (max-width: 520px) {
+    .opciones-mapa-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .opcion-imagen-btn {
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 10px 14px;
+        gap: 12px;
+    }
+
+    .opcion-imagen-btn .icono-visual {
+        font-size: 2.2rem;
+    }
+
+    .opcion-imagen-btn .texto-opcion-mapa {
+        text-align: left;
+        font-size: 0.94rem;
+    }
+}
+/*---------------------------------------
+     OPCIONES CON RECORTE REAL DEL MAPA
+----------------------------------------*/
+.marco-mapa-colombia {
+    position: relative;
+}
+
+.foco-mapa-zona {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 3px solid #ffeb3b;
+    background-color: rgba(255, 235, 59, 0.25);
+    box-shadow: 0 0 0 3px rgba(2, 136, 209, 0.85), 0 0 14px rgba(255, 235, 59, 0.95);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    display: none;
+}
+
+.foco-mapa-zona.visible {
+    display: block;
+    animation: pulsoMapa 1.3s infinite ease-in-out;
+}
+
+@keyframes pulsoMapa {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.16); }
+}
+
+.opcion-mapa-recorte {
+    background-color: #ffffff;
+    border: 3px solid #b3e5fc;
+    border-radius: 14px;
+    padding: 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.opcion-mapa-recorte:hover:not(:disabled) {
+    transform: translateY(-3px);
+    border-color: #0288d1;
+    background-color: #e1f5fe;
+}
+
+.miniatura-recorte-mapa {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    background-image: url('imagenes/mapa-colombia.jpg');
+    background-repeat: no-repeat;
+    background-size: 380% 380%;
+}
+
+.texto-recorte-mapa {
+    font-size: 0.84rem;
+    font-weight: bold;
+    color: #102a43;
+    text-align: center;
+    line-height: 1.25;
+}
+
+.opcion-mapa-recorte.acierto {
+    background-color: #c8e6c9;
+    border-color: #2e7d32;
+}
+
+.opcion-mapa-recorte.acierto .texto-recorte-mapa {
+    color: #1b5e20;
+}
+
+.opcion-mapa-recorte.error {
+    background-color: #ffcdd2;
+    border-color: #e53935;
+    opacity: 0.72;
+}
+/*---------------------------------------
+     RESPUESTA DIRECTA SOBRE EL MAPA
+----------------------------------------*/
+.marco-mapa-colombia {
+    position: relative;
+    flex: 1.6 1 480px;
+    max-width: 720px;
+}
+
+.capa-puntos-mapa {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.punto-mapa-btn {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    min-width: 15px;
+    height: 15px;
+    padding: 0 5px;
+    border-radius: 999px;
+    border: 2px solid #ffffff;
+    background-color: rgba(2, 136, 209, 0.92);
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    touch-action: manipulation;
+}
+
+.punto-mapa-btn:hover:not(:disabled) {
+    transform: translate(-50%, -50%) scale(1.14);
+    background-color: #01579b;
+}
+
+.punto-mapa-btn.pista-activa {
+    box-shadow: 0 0 0 4px rgba(255, 235, 59, 0.95), 0 4px 12px rgba(0, 0, 0, 0.4);
+    animation: latidoPuntoMapa 1.2s infinite ease-in-out;
+}
+
+.punto-mapa-btn.acierto-mapa {
+    background-color: #2e7d32;
+    border-color: #ffffff;
+    transform: translate(-50%, -50%) scale(1.18);
+    box-shadow: 0 0 0 4px rgba(165, 214, 167, 0.95);
+}
+
+.punto-mapa-btn.error-mapa {
+    background-color: #d32f2f;
+    opacity: 0.75;
+}
+
+@keyframes latidoPuntoMapa {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.18); }
+}
+
+@media (max-width: 768px) {
+    .marco-mapa-colombia {
+        max-width: 100%;
+        flex-basis: 100%;
+    }
+
+    .punto-mapa-btn {
+        min-width: 15px;
+        height: 15px;
+        padding: 0 4px;
+        font-size: 0.6rem;
+    }
+}
