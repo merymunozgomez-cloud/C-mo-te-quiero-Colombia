@@ -14,6 +14,8 @@ function abrirJuego(idJuego) {
         iniciarSopaDepartamentos();
     } else if (idJuego === 'juego-mapa') {
         iniciarJuegoMapa();
+    } else if (idJuego === 'juego-sombras') {
+        iniciarJuegoSombras();
     }
 }
 
@@ -33,7 +35,7 @@ function volverAlMenu() {
 const TODOS_LOS_DEPARTAMENTOS = [
     'AMAZONAS', 'ANTIOQUIA', 'ARAUCA', 'ATLANTICO', 'BOLIVAR', 'BOYACA',
     'CALDAS', 'CAQUETA', 'CASANARE', 'CAUCA', 'CESAR', 'CHOCO',
-    'CORDOBA', 'CUNDINAMARCA', 'GUAINIA', 'GUAVIARE', 'HUILA', 'LA GUAJIRA',
+    'CORDOBA', 'CUNDINAMARCA', 'GUAINIA', 'GUAVIARE', 'HUILA', 'GUAJIRA',
     'MAGDALENA', 'META', 'NARINO', 'NORTE DE SANTANDER', 'PUTUMAYO', 'QUINDIO',
     'RISARALDA', 'SAN ANDRES', 'SANTANDER', 'SUCRE', 'TOLIMA', 'VALLE DEL CAUCA',
     'VAUPES', 'VICHADA'
@@ -240,6 +242,7 @@ function finalizarSeleccion() {
         if (encontradas.length === departamentosRonda.length) {
             const ganador = document.getElementById('mensaje-ganador');
             if (ganador) ganador.style.display = 'block';
+            marcarJuegoCompletado('sopa');
         }
     } else {
         celdasActuales.forEach(el => el.classList.remove('seleccionada'));
@@ -250,23 +253,26 @@ function finalizarSeleccion() {
 }
 
 /* ==========================================
-   JUEGO 3: MAPA INTERACTIVO (11 PREGUNTAS)
+   JUEGO 2: MAPA INTERACTIVO (6 PREGUNTAS)
    ========================================== */
+const CANTIDAD_PREGUNTAS_MAPA = 6;
+
 const mapaZonasPuntos = [
-    { id: "cartagena", label: "🏰", x: 33, y: 23 },
-    { id: "sierra", label: "🏔️", x: 52, y: 27 },
-    { id: "flamenco", label: "🦩", x: 60, y: 27 },
-    { id: "venezuela", label: "VE", x: 83, y: 40 },
-    { id: "medellin", label: "💐", x: 39, y: 55 },
-    { id: "arepa", label: "🫓", x: 55, y: 44 },
-    { id: "palma", label: "🌴", x: 48, y: 46 },
-    { id: "ballenas", label: "🐋", x: 22, y: 53 },
-    { id: "tambor", label: "🥁", x: 52, y: 72 },
-    { id: "tortuga", label: "🐢", x: 62, y: 72 },
-    { id: "bandera", label: "CO", x: 86, y: 82 },
-    { id: "ecuador", label: "EC", x: 29, y: 82 },
-    { id: "brasil", label: "BR", x: 75, y: 82 },
-    { id: "peru", label: "PE", x: 47, y: 89 }
+    { id: "cartagena",  x: 33, y: 20 },
+    { id: "sierra",  x: 50, y: 30 },
+    { id: "flamenco",  x: 60, y: 32 },
+    { id: "venezuela", x: 79, y: 39 },
+    { id: "medellin",  x: 42, y: 56 },
+    { id: "arepa",  x: 57, y: 45 },
+    { id: "palma",  x: 48, y: 56 },
+    { id: "ballenas",  x: 22, y: 53 },
+    { id: "tambor", x: 51, y: 72 },
+    { id: "tortuga", x: 62, y: 65 },
+    { id: "bandera",  x: 86, y: 82 },
+    { id: "ecuador",  x: 26, y: 82 },
+    { id: "brasil", x: 71, y: 82 },
+    { id: "peru",  x: 44, y: 89 }
+
 ];
 
 const mapaPreguntasLista = [
@@ -334,11 +340,12 @@ const mapaPreguntasLista = [
         candidatos: ["tambor", "arepa", "tortuga"]
     },
     {
-        pregunta: "¿Qué comida redonda hecha de maíz se come en el desayuno en toda Colombia?",
-        ayuda: "Toca el punto 🫓 donde está la arepa.",
-        correctaId: "arepa",
-        respuestaTexto: "La arepa",
-        candidatos: ["arepa", "medellin", "tambor"]
+        pregunta: "¿Cuál de estos instrumentos musicales se toca golpeando con las manos o baquetas para marcar el ritmo (y no es de cuerdas ni de fuelle)?",
+        ayuda: "Compara las formas: hay instrumentos de cuerdas (🎸), de fuelle (🪗) o de sacudir (🪇/🪵). Busca el de percusión 🥁.",
+        correctaId: "tambor",
+        respuestaTexto: "El tambor",
+        candidatos: ["tambor", "marimba", "acordeon", "tiple", "maracas"]
+    
     },
     {
         pregunta: "¿Qué animalito de cuello largo y color rosado vive en grupo cerca del mar en La Guajira?",
@@ -350,10 +357,32 @@ const mapaPreguntasLista = [
 ];
 
 const mapaJuegoEstado = {
+    rondaPreguntas: [],
+    zonasRondaIds: [],
     indice: 0,
     estrellas: 0,
     acertadas: []
 };
+
+function obtenerPreguntasMapaAleatorias(lista, cantidad) {
+    const copia = [...lista];
+    for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+    }
+    return copia.slice(0, Math.min(cantidad, copia.length));
+}
+
+function obtenerZonasDeRonda(preguntasRonda) {
+    const ids = new Set();
+    preguntasRonda.forEach(item => {
+        if (item.correctaId) ids.add(item.correctaId);
+        if (Array.isArray(item.correctasIds)) {
+            item.correctasIds.forEach(id => ids.add(id));
+        }
+    });
+    return Array.from(ids);
+}
 
 function esZonaCorrecta(item, zonaId) {
     if (Array.isArray(item.correctasIds)) {
@@ -363,6 +392,11 @@ function esZonaCorrecta(item, zonaId) {
 }
 
 function iniciarJuegoMapa() {
+    mapaJuegoEstado.rondaPreguntas = obtenerPreguntasMapaAleatorias(
+        mapaPreguntasLista,
+        CANTIDAD_PREGUNTAS_MAPA
+    );
+    mapaJuegoEstado.zonasRondaIds = obtenerZonasDeRonda(mapaJuegoEstado.rondaPreguntas);
     mapaJuegoEstado.indice = 0;
     mapaJuegoEstado.estrellas = 0;
     mapaJuegoEstado.acertadas = [];
@@ -379,7 +413,7 @@ function pintarSelectorPreguntasMapa() {
     if (!selector) return;
     selector.innerHTML = "";
 
-    mapaPreguntasLista.forEach((_, idx) => {
+    mapaJuegoEstado.rondaPreguntas.forEach((_, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "btn-num-pregunta";
@@ -399,8 +433,9 @@ function pintarSelectorPreguntasMapa() {
 }
 
 function pintarPreguntaMapa() {
-    const total = mapaPreguntasLista.length;
-    const item = mapaPreguntasLista[mapaJuegoEstado.indice];
+    const listaRonda = mapaJuegoEstado.rondaPreguntas;
+    const total = listaRonda.length;
+    const item = listaRonda[mapaJuegoEstado.indice];
     const h3Pregunta =
         document.getElementById("preguntamapa-texto") ||
         document.getElementById("pregunta-mapa-texto") ||
@@ -446,8 +481,11 @@ function renderizarPuntosEnMapa(item, yaResuelta) {
     if (!capa) return;
     capa.innerHTML = "";
 
-    const zonasVisibles = mapaZonasPuntos.filter(z => item.candidatos.includes(z.id));
-
+    const idsPermitidos = new Set([
+        ...mapaJuegoEstado.zonasRondaIds,
+        ...(Array.isArray(item.candidatos) ? item.candidatos : [])
+    ]);
+    const zonasVisibles = mapaZonasPuntos.filter(z => mapaJuegoEstado.zonasRondaIds.includes(z.id));
     zonasVisibles.forEach(zona => {
         const btn = document.createElement("button");
         btn.type = "button";
@@ -470,7 +508,7 @@ function renderizarPuntosEnMapa(item, yaResuelta) {
 
 function mostrarAyudaMapa() {
     const ayudaEl = document.getElementById("ayuda-mapa-texto");
-    const item = mapaPreguntasLista[mapaJuegoEstado.indice];
+    const item = mapaJuegoEstado.rondaPreguntas[mapaJuegoEstado.indice];
     if (ayudaEl) {
         ayudaEl.style.display = "block";
     }
@@ -491,7 +529,7 @@ function seleccionarZonaEnMapa(zonaId, boton, item) {
 
     const mensajeEl = document.getElementById("mensaje-mapa");
     const progresoEl = document.getElementById("progreso-mapa");
-    const total = mapaPreguntasLista.length;
+    const total = mapaJuegoEstado.rondaPreguntas.length;
 
     if (esZonaCorrecta(item, zonaId)) {
         mapaJuegoEstado.acertadas.push(idx);
@@ -540,7 +578,8 @@ function anteriorPreguntaMapa() {
 }
 
 function siguientePreguntaMapa() {
-    if (mapaJuegoEstado.indice < mapaPreguntasLista.length - 1) {
+    const total = mapaJuegoEstado.rondaPreguntas.length;
+    if (mapaJuegoEstado.indice < total - 1) {
         mapaJuegoEstado.indice++;
         pintarSelectorPreguntasMapa();
         pintarPreguntaMapa();
@@ -548,7 +587,299 @@ function siguientePreguntaMapa() {
         const finalEl = document.getElementById("final-mapa");
         if (finalEl) {
             finalEl.style.display = "block";
-            finalEl.innerHTML = `🎉 ¡Felicitaciones! Completaste las ${mapaPreguntasLista.length} preguntas en el mapa y ganaste ${mapaJuegoEstado.estrellas} ⭐ 🎉`;
+            finalEl.innerHTML = `🗺️ ¡Excelente trabajo! Hoy aprendiste algo nuevo sobre la geografía y cultura de Colombia (${mapaJuegoEstado.estrellas} ⭐). ¡Qué orgullo conocer nuestro país!`;
         }
+        marcarJuegoCompletado('mapa');
     }
+}
+
+/* ==========================================
+   JUEGO 3: SOMBRAS DE COLOMBIA (6 POR RONDA)
+   ========================================== */
+const CANTIDAD_SOMBRAS_POR_RONDA = 6;
+
+const sombrasBancoPreguntas = [
+    // Música, fiestas y tradiciones
+    {
+        categoria: "Música, fiestas y tradiciones",
+        pregunta: "¿Qué sombrero típico de Colombia está hecho de caña flecha y es famoso en todo el mundo?",
+        respuesta: "El sombrero vueltiao.",
+        imagen: "imagenes/sombras/sombrero-vueltiao.jpg"
+    },
+    {
+        categoria: "Música, fiestas y tradiciones",
+        pregunta: "¿Qué ciudad colombiana es conocida como la «capital mundial de la salsa»?",
+        respuesta: "Cali.",
+        imagen: "imagenes/sombras/cali.jpg"
+    },
+    {
+        categoria: "Música, fiestas y tradiciones",
+        pregunta: "¿En qué ciudad se celebra uno de los carnavales más alegres del país con personajes como Joselito Carnaval y Marimonda?",
+        respuesta: "En Barranquilla.",
+        imagen: "imagenes/sombras/carnaval.jpg"
+    },
+    {
+        categoria: "Música, fiestas y tradiciones",
+        pregunta: "¿Qué ritmo musical nació en la Costa Caribe y suele tocarse con acordeón, caja y guacharaca?",
+        respuesta: "El vallenato.",
+        imagen: "imagenes/sombras/vallenato.jpg"
+    },
+
+    // Comida típica y curiosidades
+    {
+        categoria: "Comida típica y curiosidades",
+        pregunta: "¿Qué insecto tostado y crujiente es un pasaboca tradicional en Santander?",
+        respuesta: "La hormiga culona.",
+        imagen: "imagenes/sombras/hormiga-culona.jpg"
+    },
+    {
+        categoria: "Comida típica y curiosidades",
+        pregunta: "¿Qué plato tradicional de Bogotá lleva diferentes tipos de papa y una hierba especial llamada guascas?",
+        respuesta: "El ajiaco.",
+        imagen: "imagenes/sombras/ajiaco.jpg"
+    },
+    {
+        categoria: "Comida típica y curiosidades",
+        pregunta: "¿Qué bebida colombiana famosa en todo el mundo crece en montañas como las del Eje Cafetero?",
+        respuesta: "El café.",
+        imagen: "imagenes/sombras/cafe.jpg"
+    },
+
+    // Naturaleza, lugares y personajes
+    {
+        categoria: "Naturaleza, lugares y personajes",
+        pregunta: "¿Qué escritor colombiano ganó el Premio Nobel de Literatura y escribió Cien años de soledad?",
+        respuesta: "Gabriel García Márquez.",
+        imagen: "imagenes/sombras/garcia-marquez.jpg"
+    },
+    {
+        categoria: "Naturaleza, lugares y personajes",
+        pregunta: "¿Qué artista colombiano es famoso por pintar y esculpir figuras de personas y animales muy gorditos o con gran volumen?",
+        respuesta: "Fernando Botero.",
+        imagen: "imagenes/sombras/botero.jpg"
+    },
+    {
+        categoria: "Naturaleza, lugares y personajes",
+        pregunta: "¿Qué pueblo en el Caribe colombiano es reconocido como el primer pueblo libre de América?",
+        respuesta: "San Basilio de Palenque.",
+        imagen: "imagenes/sombras/palenque.jpg"
+    },
+    {
+        categoria: "Naturaleza, lugares y personajes",
+        pregunta: "¿Qué delfín de agua dulce vive en los ríos de la Amazonía y tiene un color rosado muy especial?",
+        respuesta: "El delfín rosado (o bufeo).",
+        imagen: "imagenes/sombras/delfin-rosado.jpg"
+    },
+    {
+        categoria: "Naturaleza, lugares y personajes",
+        pregunta: "¿Cuál es el río más caudaloso del mundo que pasa por el extremo sur de Colombia, junto a Leticia?",
+        respuesta: "El río Amazonas.",
+        imagen: "imagenes/sombras/amazonas.jpg"
+    },
+    {
+        categoria: "Naturaleza, lugares y personajes",
+        pregunta: "¿Qué roedor gigante, tranquilo y buen nadador vive cerca de los ríos y caños de los Llanos?",
+        respuesta: "El chigüiro.",
+        imagen: "imagenes/sombras/chiguiro.jpg"
+    },
+    {
+        categoria: "Naturaleza, lugares y personajes",
+        pregunta: "¿Cómo se llama el baile rápido y zapateado típico de los Llanos Orientales?",
+        respuesta: "El joropo.",
+        imagen: "imagenes/sombras/joropo.jpg"
+    },
+    {
+        categoria: "Naturaleza, lugares y personajes",
+        pregunta: "¿Qué flor acuática gigante del Amazonas tiene hojas redondas tan grandes que parecen bandejas flotando en el agua?",
+        respuesta: "La victoria regia (o victoria amazónica).",
+        imagen: "imagenes/sombras/victoria-regia.jpg"
+    },
+    {
+        categoria: "Naturaleza, lugares y personajes",
+        pregunta: "¿Cuál es el ave nacional de Colombia que simboliza la libertad y planea sobre la cordillera de los Andes?",
+        respuesta: "El cóndor de los Andes.",
+        imagen: "imagenes/sombras/condor.jpg"
+    },
+    {
+        categoria: "Naturaleza, lugares y personajes",
+        pregunta: "¿Cuál es la flor nacional de Colombia, también conocida popularmente como «flor de mayo»?",
+        respuesta: "La orquídea Cattleya trianae.",
+        imagen: "imagenes/sombras/orquidea.jpg"
+    }
+];
+
+const sombrasEstado = {
+    ronda: [],
+    indice: 0,
+    descubiertas: []
+};
+
+function obtenerRondaSombras(lista, cantidad) {
+    const copia = [...lista];
+    for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+    }
+    return copia.slice(0, Math.min(cantidad, copia.length));
+}
+
+function iniciarJuegoSombras() {
+    sombrasEstado.ronda = obtenerRondaSombras(sombrasBancoPreguntas, CANTIDAD_SOMBRAS_POR_RONDA);
+    sombrasEstado.indice = 0;
+    sombrasEstado.descubiertas = [];
+
+    const finalEl = document.getElementById("final-sombras");
+    if (finalEl) finalEl.style.display = "none";
+
+    pintarSelectorSombras();
+    pintarPreguntaSombra();
+}
+
+function pintarSelectorSombras() {
+    const selector = document.getElementById("selector-sombras");
+    if (!selector) return;
+    selector.innerHTML = "";
+
+    sombrasEstado.ronda.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-num-pregunta";
+        btn.textContent = idx + 1;
+
+        if (idx === sombrasEstado.indice) btn.classList.add("activa");
+        if (sombrasEstado.descubiertas.includes(idx)) btn.classList.add("resuelta");
+
+        btn.addEventListener("click", () => {
+            sombrasEstado.indice = idx;
+            pintarSelectorSombras();
+            pintarPreguntaSombra();
+        });
+
+        selector.appendChild(btn);
+    });
+}
+
+function renderizarImagenSombra(item) {
+    if (item.imagen) {
+        const fallback = item.icono
+            ? `<span style="font-size: 5.5rem; line-height: 1;">${item.icono}</span>`
+            : "";
+        return `
+            <img
+                src="${item.imagen}"
+                alt="${item.respuesta}"
+                onerror="this.outerHTML=${JSON.stringify(fallback)}"
+            >
+        `;
+    }
+    return `<span style="font-size: 5.5rem; line-height: 1;">${item.icono || ""}</span>`;
+}
+
+function pintarPreguntaSombra() {
+    const total = sombrasEstado.ronda.length;
+    const item = sombrasEstado.ronda[sombrasEstado.indice];
+    if (!item) return;
+
+    const yaDescubierta = sombrasEstado.descubiertas.includes(sombrasEstado.indice);
+    const progresoEl = document.getElementById("progreso-sombras");
+    const categoriaEl = document.getElementById("categoria-sombra");
+    const preguntaEl = document.getElementById("pregunta-sombra-texto");
+    const siluetaEl = document.getElementById("contenedor-silueta-sombra");
+    const botonEl = document.getElementById("zona-sombra-btn");
+    const mensajeEl = document.getElementById("mensaje-sombra");
+    const btnAnt = document.getElementById("btn-anterior-sombra");
+    const btnSig = document.getElementById("btn-siguiente-sombra");
+
+    if (progresoEl) {
+        progresoEl.textContent = `Pregunta ${sombrasEstado.indice + 1} de ${total} | ✨ ${sombrasEstado.descubiertas.length} descubiertas`;
+    }
+    if (categoriaEl) categoriaEl.textContent = item.categoria;
+    if (preguntaEl) preguntaEl.textContent = item.pregunta;
+
+    if (siluetaEl) {
+        siluetaEl.innerHTML = renderizarImagenSombra(item);
+    }
+    if (botonEl) {
+        botonEl.classList.toggle("descubierta", yaDescubierta);
+    }
+    if (mensajeEl) {
+        mensajeEl.textContent = yaDescubierta
+            ? `¡Muy bien! Respuesta: ${item.respuesta}`
+            : "Toca la sombra para ver la imagen y su respuesta.";
+    }
+    if (btnAnt) btnAnt.disabled = sombrasEstado.indice === 0;
+    if (btnSig) {
+        btnSig.textContent = sombrasEstado.indice < total - 1 ? "Siguiente →" : "Finalizar ✨";
+    }
+}
+
+function revelarSombraActual() {
+    const idx = sombrasEstado.indice;
+    const item = sombrasEstado.ronda[idx];
+    if (!item) return;
+
+    if (!sombrasEstado.descubiertas.includes(idx)) {
+        sombrasEstado.descubiertas.push(idx);
+    }
+
+    const botonEl = document.getElementById("zona-sombra-btn");
+    const mensajeEl = document.getElementById("mensaje-sombra");
+    const progresoEl = document.getElementById("progreso-sombras");
+
+    if (botonEl) botonEl.classList.add("descubierta");
+    if (mensajeEl) {
+        mensajeEl.textContent = `¡Muy bien! Respuesta: ${item.respuesta}`;
+    }
+    if (progresoEl) {
+        progresoEl.textContent = `Pregunta ${idx + 1} de ${sombrasEstado.ronda.length} | ✨ ${sombrasEstado.descubiertas.length} descubiertas`;
+    }
+
+    pintarSelectorSombras();
+}
+
+function anteriorSombra() {
+    if (sombrasEstado.indice > 0) {
+        sombrasEstado.indice--;
+        pintarSelectorSombras();
+        pintarPreguntaSombra();
+    }
+}
+
+function siguienteSombra() {
+    const total = sombrasEstado.ronda.length;
+    if (sombrasEstado.indice < total - 1) {
+        sombrasEstado.indice++;
+        pintarSelectorSombras();
+        pintarPreguntaSombra();
+    } else {
+        const finalEl = document.getElementById("final-sombras");
+        if (finalEl) {
+            finalEl.style.display = "block";
+            finalEl.innerHTML = `✨ ¡Qué maravilla! Hoy descubriste ${sombrasEstado.descubiertas.length} de ${total} datos nuevos de Colombia. ¡Tu curiosidad te lleva muy lejos!`;
+        }
+        marcarJuegoCompletado('sombras');
+    }
+}
+
+const juegosCompletadosRonda = new Set();
+let granLogroMostrado = false;
+
+function marcarJuegoCompletado(claveJuego) {
+    juegosCompletadosRonda.add(claveJuego);
+
+    if (
+        juegosCompletadosRonda.has('sopa') &&
+        juegosCompletadosRonda.has('mapa') &&
+        juegosCompletadosRonda.has('sombras') &&
+        !granLogroMostrado
+    ) {
+        granLogroMostrado = true;
+        const modal = document.getElementById('modal-gran-logro');
+        if (modal) modal.style.display = 'flex';
+    }
+}
+
+function cerrarGranLogro() {
+    const modal = document.getElementById('modal-gran-logro');
+    if (modal) modal.style.display = 'none';
 }

@@ -8,7 +8,7 @@
 
 body {
     margin: 0;
-    padding-bottom: 55px; /* Espacio para que el footer fijo no tape contenido */
+    padding-bottom: 72px; /* Espacio para que el footer fijo no tape contenido ni cierres */
     font-family: Arial, sans-serif;
     background-color: #f4f4f4;
     background-image: url('imagenes/colombia.jpeg');
@@ -75,7 +75,7 @@ header p {
         CONTENIDO
 ---------------------------------*/
 main {
-    padding: 8px 15px 60px 15px;
+    padding: 8px 15px 65px 15px;
     flex: 1;
 }
 
@@ -183,10 +183,10 @@ h2 + .tarjetas {
      ZONA DE JUEGO Y SOPA DE LETRAS (12x12)
 ----------------------------------------*/
 .zona-juego {
-    max-width: 760px;
+    max-width: 980px;
     margin: 0 auto;
-    padding: 14px 18px;
-    background: rgba(255, 255, 255, 0.90);
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     border-radius: 18px;
@@ -195,8 +195,8 @@ h2 + .tarjetas {
 }
 
 .zona-juego h2 {
-    font-size: 1.25rem;
-    margin: 6px 0 4px 0;
+    font-size: 1.15rem;
+    margin: 2px 0;
     color: #102a43;
 }
 
@@ -205,7 +205,8 @@ h2 + .tarjetas {
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
 }
 
 .btn-volver {
@@ -220,6 +221,11 @@ h2 + .tarjetas {
 
 .btn-volver:hover {
     background-color: #e64a19;
+}
+
+.btn-volver:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 .btn-reiniciar {
@@ -238,9 +244,9 @@ h2 + .tarjetas {
 
 .instruccion-juego {
     text-align: center;
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     color: #334e68;
-    margin: 0 0 12px 0;
+    margin: 0 0 8px 0;
 }
 
 .layout-sopa {
@@ -342,11 +348,11 @@ h2 + .tarjetas {
 }
 
 .mensaje-ganador {
-    margin-top: 12px;
-    padding: 10px;
+    margin-top: 8px;
+    padding: 8px 12px;
     background-color: #4caf50;
     color: white;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: bold;
     border-radius: 10px;
     text-align: center;
@@ -367,55 +373,16 @@ footer {
     z-index: 100;
 }
 
-/* DISEÑO RESPONSIVO */
-@media (max-width: 768px) {
-    .menu {
-        flex-direction: column;
-        gap: 5px;
-    }
-
-    .menu a {
-        display: block;
-        width: 100%;
-    }
-
-    .tarjetas {
-        flex-direction: column;
-    }
-
-    .layout-sopa {
-        flex-wrap: wrap;
-    }
-
-    h1 {
-        font-size: 28px;
-    }
-
-    h2 {
-        font-size: 22px;
-    }
-
-    main {
-        padding: 15px 15px 65px 15px;
-    }
-
-    .tarjetas > .tarjetas {
-        padding: 20px;
-    }
-}
 /*---------------------------------------
-     TERCER JUEGO: MAPA DE COLOMBIA
-----------------------------------------*/
-/*---------------------------------------
-     TERCER JUEGO: MAPA GRANDE + 11 PREGUNTAS
+     SEGUNDO JUEGO: MAPA DE COLOMBIA
 ----------------------------------------*/
 .progreso-mapa {
     background-color: #fef3c7;
     color: #92400e;
     border: 2px solid #f59e0b;
-    padding: 5px 12px;
+    padding: 4px 12px;
     border-radius: 999px;
-    font-size: 0.88rem;
+    font-size: 0.85rem;
     font-weight: bold;
 }
 
@@ -423,19 +390,19 @@ footer {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 6px;
-    margin: 0 0 14px 0;
+    gap: 5px;
+    margin: 0 0 8px 0;
 }
 
 .btn-num-pregunta {
-    width: 34px;
-    height: 34px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     border: 2px solid #0288d1;
     background-color: #ffffff;
     color: #102a43;
     font-weight: bold;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     cursor: pointer;
     transition: transform 0.15s ease, background-color 0.2s ease;
 }
@@ -459,263 +426,31 @@ footer {
 .contenedor-mapa-juego {
     display: flex;
     flex-wrap: wrap;
-    gap: 18px;
-    align-items: flex-start;
+    gap: 12px;
+    align-items: center;
     justify-content: center;
 }
 
-/* Imagen más grande para apreciar bien cada dibujo del mapa */
 .marco-mapa-colombia {
-    flex: 1.45 1 420px;
-    max-width: 640px;
+    position: relative;
+    flex: 1.25 1 360px;
+    max-width: 520px;
     background-color: #ffffff;
     border: 3px solid #0288d1;
     border-radius: 16px;
-    padding: 8px;
+    padding: 6px;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
 }
 
 .img-mapa-colombia {
-    width: 100%;
+    width: auto;
+    max-width: 100%;
+    max-height: 54vh;
     height: auto;
+    margin: 0 auto;
     display: block;
     border-radius: 12px;
-}
-
-.panel-trivia-mapa {
-    flex: 1 1 320px;
-    max-width: 460px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.tarjeta-pregunta-mapa {
-    background-color: #fffde7;
-    border: 2px solid #fbc02d;
-    border-radius: 14px;
-    padding: 12px 14px;
-}
-
-.tarjeta-pregunta-mapa h3 {
-    margin: 0 0 8px 0;
-    font-size: 1.06rem;
-    line-height: 1.35;
-    color: #102a43;
-}
-
-.btn-ayuda-mapa {
-    background-color: #ffe082;
-    color: #5d4037;
-    border: 1.5px solid #f59e0b;
-    border-radius: 10px;
-    padding: 6px 12px;
-    font-size: 0.85rem;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.btn-ayuda-mapa:hover {
-    background-color: #ffd54f;
-}
-
-.ayuda-mapa-texto {
-    margin: 8px 0 0 0;
-    padding: 8px 10px;
-    background-color: #ffffff;
-    border-left: 4px solid #f59e0b;
-    border-radius: 8px;
-    font-size: 0.88rem;
-    font-weight: bold;
-    color: #37474f;
-}
-
-.opciones-mapa-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-}
-
-.opcion-imagen-btn {
-    background-color: #ffffff;
-    border: 2.5px solid #b3e5fc;
-    border-radius: 14px;
-    padding: 10px 6px;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.opcion-imagen-btn:hover:not(:disabled) {
-    transform: translateY(-3px);
-    border-color: #0288d1;
-    background-color: #e1f5fe;
-}
-
-.opcion-imagen-btn .icono-visual {
-    font-size: 2.6rem;
-    line-height: 1.1;
-}
-
-.opcion-imagen-btn .texto-opcion-mapa {
-    font-size: 0.85rem;
-    font-weight: bold;
-    color: #102a43;
-    text-align: center;
-    line-height: 1.25;
-}
-
-.opcion-imagen-btn.acierto {
-    background-color: #c8e6c9;
-    border-color: #2e7d32;
-    color: #1b5e20;
-}
-
-.opcion-imagen-btn.error {
-    background-color: #ffcdd2;
-    border-color: #e53935;
-    opacity: 0.75;
-}
-
-.mensaje-mapa {
-    margin: 0;
-    min-height: 1.4rem;
-    text-align: center;
-    font-size: 0.95rem;
-    font-weight: bold;
-}
-
-.pie-pregunta-mapa {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-}
-
-@media (max-width: 768px) {
-    .marco-mapa-colombia {
-        max-width: 100%;
-        flex-basis: 100%;
-    }
-
-    .panel-trivia-mapa {
-        max-width: 100%;
-        flex-basis: 100%;
-    }
-}
-
-@media (max-width: 520px) {
-    .opciones-mapa-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .opcion-imagen-btn {
-        flex-direction: row;
-        justify-content: flex-start;
-        padding: 10px 14px;
-        gap: 12px;
-    }
-
-    .opcion-imagen-btn .icono-visual {
-        font-size: 2.2rem;
-    }
-
-    .opcion-imagen-btn .texto-opcion-mapa {
-        text-align: left;
-        font-size: 0.94rem;
-    }
-}
-/*---------------------------------------
-     OPCIONES CON RECORTE REAL DEL MAPA
-----------------------------------------*/
-.marco-mapa-colombia {
-    position: relative;
-}
-
-.foco-mapa-zona {
-    position: absolute;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: 3px solid #ffeb3b;
-    background-color: rgba(255, 235, 59, 0.25);
-    box-shadow: 0 0 0 3px rgba(2, 136, 209, 0.85), 0 0 14px rgba(255, 235, 59, 0.95);
-    transform: translate(-50%, -50%);
-    pointer-events: none;
-    display: none;
-}
-
-.foco-mapa-zona.visible {
-    display: block;
-    animation: pulsoMapa 1.3s infinite ease-in-out;
-}
-
-@keyframes pulsoMapa {
-    0%, 100% { transform: translate(-50%, -50%) scale(1); }
-    50% { transform: translate(-50%, -50%) scale(1.16); }
-}
-
-.opcion-mapa-recorte {
-    background-color: #ffffff;
-    border: 3px solid #b3e5fc;
-    border-radius: 14px;
-    padding: 8px;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.opcion-mapa-recorte:hover:not(:disabled) {
-    transform: translateY(-3px);
-    border-color: #0288d1;
-    background-color: #e1f5fe;
-}
-
-.miniatura-recorte-mapa {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    border-radius: 10px;
-    border: 1.5px solid #cbd5e1;
-    background-image: url('imagenes/mapa-colombia.jpg');
-    background-repeat: no-repeat;
-    background-size: 380% 380%;
-}
-
-.texto-recorte-mapa {
-    font-size: 0.84rem;
-    font-weight: bold;
-    color: #102a43;
-    text-align: center;
-    line-height: 1.25;
-}
-
-.opcion-mapa-recorte.acierto {
-    background-color: #c8e6c9;
-    border-color: #2e7d32;
-}
-
-.opcion-mapa-recorte.acierto .texto-recorte-mapa {
-    color: #1b5e20;
-}
-
-.opcion-mapa-recorte.error {
-    background-color: #ffcdd2;
-    border-color: #e53935;
-    opacity: 0.72;
-}
-/*---------------------------------------
-     RESPUESTA DIRECTA SOBRE EL MAPA
-----------------------------------------*/
-.marco-mapa-colombia {
-    position: relative;
-    flex: 1.6 1 480px;
-    max-width: 720px;
+    object-fit: contain;
 }
 
 .capa-puntos-mapa {
@@ -728,8 +463,8 @@ footer {
     position: absolute;
     transform: translate(-50%, -50%);
     pointer-events: auto;
-    min-width: 15px;
-    height: 15px;
+    min-width: 18px;
+    height: 18px;
     padding: 0 5px;
     border-radius: 999px;
     border: 2px solid #ffffff;
@@ -773,16 +508,308 @@ footer {
     50% { transform: translate(-50%, -50%) scale(1.18); }
 }
 
+.panel-trivia-mapa {
+    flex: 1 1 280px;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tarjeta-pregunta-mapa {
+    background-color: #fffde7;
+    border: 2px solid #fbc02d;
+    border-radius: 14px;
+    padding: 10px 12px;
+}
+
+.tarjeta-pregunta-mapa h3 {
+    margin: 0 0 6px 0;
+    font-size: 0.98rem;
+    line-height: 1.32;
+    color: #102a43;
+}
+
+.btn-ayuda-mapa {
+    background-color: #ffe082;
+    color: #5d4037;
+    border: 1.5px solid #f59e0b;
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 0.84rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-ayuda-mapa:hover {
+    background-color: #ffd54f;
+}
+
+.ayuda-mapa-texto {
+    margin: 8px 0 0 0;
+    padding: 8px 10px;
+    background-color: #ffffff;
+    border-left: 4px solid #f59e0b;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: bold;
+    color: #37474f;
+}
+
+.mensaje-mapa {
+    margin: 0;
+    min-height: 1.25rem;
+    text-align: center;
+    font-size: 0.92rem;
+    font-weight: bold;
+}
+
+.pie-pregunta-mapa {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+/* ==========================================
+   TERCER JUEGO: SOMBRAS DE COLOMBIA
+   ========================================== */
+.tarjeta-sombra-juego {
+    background-color: #ffffff;
+    border: 3px solid #0288d1;
+    border-radius: 18px;
+    padding: 12px 16px;
+    max-width: 600px;
+    margin: 8px auto 0;
+    text-align: center;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.badge-categoria-sombra {
+    display: inline-block;
+    background-color: #e0f7fa;
+    color: #006064;
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+}
+
+.pregunta-sombra-texto {
+    font-size: 1rem;
+    line-height: 1.32;
+    color: #1f2937;
+    margin: 4px 0 10px;
+}
+
+.zona-sombra-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 370px;
+    min-height: 188px;
+    margin: 0 auto 8px;
+    padding: 8px;
+    background-color: #f1f8ff;
+    border: 2px dashed #0288d1;
+    border-radius: 16px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.2s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.zona-sombra-btn:hover {
+    transform: scale(1.02);
+    background-color: #e3f2fd;
+}
+
+.zona-sombra-btn.descubierta {
+    border-style: solid;
+    border-color: #2e7d32;
+    background-color: #f1f8e9;
+    cursor: default;
+}
+
+.silueta-oculta {
+    width: 100%;
+    height: 168px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: brightness(0) opacity(0.88);
+    transition: filter 0.45s ease, transform 0.35s ease;
+}
+
+.silueta-oculta img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.zona-sombra-btn.descubierta .silueta-oculta {
+    filter: none;
+    transform: scale(1.03);
+}
+
+.etiqueta-sombra {
+    margin-top: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #01579b;
+}
+
+.zona-sombra-btn.descubierta .etiqueta-sombra {
+    display: none;
+}
+
+.mensaje-sombra {
+    min-height: 22px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #1b5e20;
+    margin-bottom: 8px;
+}
+
+.controles-navegacion-mapa {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+/* ==========================================
+   MODAL GRAN LOGRO (3 JUEGOS COMPLETADOS)
+   ========================================== */
+.modal-gran-logro {
+    position: fixed;
+    inset: 0;
+    background: rgba(16, 42, 67, 0.72);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 999;
+}
+
+.modal-gran-logro-contenido {
+    width: 100%;
+    max-width: 540px;
+    background: linear-gradient(180deg, #fffde7 0%, #ffffff 55%, #e8f5e9 100%);
+    border: 4px solid #fbc02d;
+    border-radius: 24px;
+    padding: 28px 22px;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+    animation: aparecerLogro 0.3s ease-out;
+}
+
+.gran-logro-emoji {
+    font-size: 3.4rem;
+    line-height: 1.1;
+    margin-bottom: 10px;
+}
+
+.modal-gran-logro-contenido h2 {
+    margin: 0 0 12px;
+    font-size: 1.75rem;
+    color: #102a43;
+}
+
+.gran-logro-texto {
+    margin: 0 0 22px;
+    font-size: 1.12rem;
+    line-height: 1.55;
+    font-weight: 600;
+    color: #1f2933;
+}
+
+.gran-logro-acciones {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+@keyframes aparecerLogro {
+    from {
+        transform: scale(0.88);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ==========================================
+   DISEÑO RESPONSIVO
+   ========================================== */
 @media (max-width: 768px) {
+    .menu {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .menu a {
+        display: block;
+        width: 100%;
+    }
+
+    .tarjetas {
+        flex-direction: column;
+    }
+
+    .layout-sopa {
+        flex-wrap: wrap;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.25rem;
+    }
+
+    main {
+        padding: 12px 12px 72px 12px;
+    }
+
+    .tarjetas > .tarjetas {
+        padding: 20px;
+    }
+
     .marco-mapa-colombia {
         max-width: 100%;
         flex-basis: 100%;
     }
 
+    .img-mapa-colombia {
+        max-height: 40vh;
+    }
+
+    .panel-trivia-mapa {
+        max-width: 100%;
+        flex-basis: 100%;
+    }
+
     .punto-mapa-btn {
-        min-width: 15px;
-        height: 15px;
+        min-width: 16px;
+        height: 16px;
         padding: 0 4px;
         font-size: 0.6rem;
+    }
+
+    .zona-sombra-btn {
+        max-width: 100%;
+        min-height: 155px;
+    }
+
+    .silueta-oculta {
+        height: 138px;
     }
 }
